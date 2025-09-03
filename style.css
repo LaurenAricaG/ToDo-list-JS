@@ -1,0 +1,310 @@
+:root{
+    --text-dark: #4f4d4d;
+    --background-dark: #171717;
+    --background-component: #363636;
+    --text-white: #fff;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* ================== Tema claro ======================*/
+.light-mode {
+    --text-dark: #171717;
+    --background-dark: #f5f5f5;
+    --background-component: #e2e2e2;
+    --text-white: #000;
+}
+
+/* Ajusta el fondo global */
+body.light-mode {
+    background-color: #ddd;
+}
+body.light-mode h1{
+    color: #3e3e3e;
+}
+body.light-mode main {
+    background-color: var(--background-dark);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+body.light-mode .contenedor__todos {
+    background-color: #e4e4e4dd;
+    color: #000;
+}
+body.light-mode .lista-vacia p {
+    color: #444;
+}
+body.light-mode .lista-vacia img{
+    opacity: 0.85;
+}
+body.light-mode main .estadoColor button{
+    background-color: #222222;
+    color: rgb(146, 218, 246);
+}
+body.light-mode .btn-close {
+  --bs-btn-close-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23000'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e");
+}
+/* ================================================= */
+
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background-color: rgb(102, 102, 102);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+main {
+    margin: 15px auto;
+    height: 95vh;
+    width: 22rem;
+    background-color: var(--background-dark);
+    display: flex;
+    flex-direction: column; 
+    padding: 15px;
+    border-radius: 25px;
+}
+
+.agregar{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color:var(--background-dark);
+    color: var(--text-white);
+    position: fixed;
+    bottom:30px;
+    right:30px;
+    font-size: 25px;
+    border: none;
+}
+
+.agregar:focus{
+    outline: none;
+}
+
+/* Boton de dark mode */
+main .estadoColor{
+    display: flex;
+    justify-content: end;
+}
+
+main .estadoColor button{
+    width: 30px;
+    height: 30px;
+    padding: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50px;
+    border: none;
+    background-color: #656565;
+    color: yellow;
+}
+
+/* Titulo */
+main h1 {
+    flex: 0 0 auto;
+    padding: 0 8px 8px;
+    text-align: center;
+    color: var(--text-white);
+}
+
+/* Contenedor section */
+.contenedor {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Contenero de funcionalidades */
+.contenedor__funciones{
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem; 
+}
+
+.contenedor__funciones select{
+    width: auto;
+    border-radius: 5px;
+    margin-bottom: 5px;
+    padding: 5px;
+    border: none;
+    color: var(--text-white);
+    background-color: var(--background-component);
+    align-self: flex-end;
+    cursor: pointer;
+}
+
+.contenedor__funciones select:focus{
+    outline: none;
+}
+
+.contenedor__funciones span{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background-color: var(--background-component);
+    border-radius: 10px;
+}
+
+.contenedor__funciones input{
+    width: 100%;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 10px;
+    color: var(--text-white);
+    background-color: var(--background-component);
+}
+
+.contenedor__funciones span i{
+    display: inline-block;
+    font-size: 16px;
+    margin-right: 10px;
+    cursor: pointer;
+    color: #b5b5b5;
+    font-style: normal;
+}
+
+.contenedor__funciones input:focus{
+    outline: none;
+}
+
+/* Contenedor de tareas */
+.contenedor__todos{
+    flex: 1;
+    border-radius: 15px;
+    background-color: #252525;
+    padding: 10px;
+    color: var(--text-white);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #888 #252525;
+}
+
+.contenedor__todos ul{
+    list-style: none;
+    padding: 0;
+}
+
+.contenedor__todos ul li{
+    display: flex;
+    font-size: 14px;
+    padding: 10px 5px;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    border-bottom: solid 1px gray;
+}
+
+.contenedor__todos ul li > input{
+    width: auto;
+}
+
+.contenedor__todos ul li label{
+    width: 75%;
+}
+
+.contenedor__todos ul li > span{
+    width: 25%;
+    text-align: center;
+}
+
+.contenedor__todos ul li > span > span{
+    border-radius: 5px;
+    font-size: 14px;
+    height: 25px;
+    width: 25px;
+    color: #fdfdfd;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.editar{
+    background-color: rgb(7, 75, 148);
+    margin-right: 5px;
+}
+
+.eliminar{
+    background-color: rgb(154, 3, 3);
+}
+
+input[type="checkbox"] {
+    transform: scale(1.6);
+    vertical-align: middle;
+    margin-right: 15px;
+    margin-top: 8px;
+    accent-color: #3b8828;
+    color: white;
+    cursor: pointer;
+}
+
+/* ESTILOS PARA EL MODAL */
+.modal-content{
+    background-color: var(--background-dark);
+    color: var(--text-white);
+}
+
+.modal-content input, .modal-content textarea{
+    background-color: var(--background-component);
+    color: var(--text-white);
+    border: none;
+}
+
+.modal-content input:focus, .modal-content textarea:focus{
+    background-color: var(--background-component);
+    outline: none;
+    box-shadow: none;
+    color: var(--text-white);
+}
+
+.btn-close {
+  --bs-btn-close-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e");
+}
+
+.btn-close:focus{
+    outline: none;
+    box-shadow: none;
+}
+
+.lista-vacia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+    color: #555;
+}
+
+/* Imagen */
+.lista-vacia img {
+    width: 300px;
+    max-width: 100%;
+    margin-bottom: 1rem;
+    opacity: 0.6;
+    transition: transform 0.3s ease;
+}
+
+.lista-vacia img:hover {
+    transform: scale(1.05); /* efecto zoom al pasar el mouse */
+}
+
+/* Texto */
+.lista-vacia p {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #777;
+}
